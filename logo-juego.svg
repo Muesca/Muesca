@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="208 206 608 610" width="512" height="512">
+  <defs>
+    <linearGradient id="cardBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4083b3"/>
+      <stop offset="1" stop-color="#376f9b"/>
+    </linearGradient>
+    <linearGradient id="cardTan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b08c5f"/>
+      <stop offset="1" stop-color="#a07c52"/>
+    </linearGradient>
+
+    <path id="cellCorner" d="M276.6,254 H401 A14,14 0 0 1 415,268 V397 A14,14 0 0 1 401,411 H272 A14,14 0 0 1 258,397 V272.6 Z"/>
+
+    <g id="gear">
+      <circle r="122"/>
+      <path d="M-20,-108 L0,-150 L20,-108 Z" transform="rotate(45)"/>
+      <path d="M-20,-108 L0,-150 L20,-108 Z" transform="rotate(135)"/>
+      <path d="M-20,-108 L0,-150 L20,-108 Z" transform="rotate(225)"/>
+      <path d="M-20,-108 L0,-150 L20,-108 Z" transform="rotate(315)"/>
+    </g>
+
+    <g id="sun">
+      <circle r="66"/>
+      <path d="M-13,-60 L0,-84 L13,-60 Z" transform="rotate(45)"/>
+      <path d="M-13,-60 L0,-84 L13,-60 Z" transform="rotate(135)"/>
+      <path d="M-13,-60 L0,-84 L13,-60 Z" transform="rotate(225)"/>
+      <path d="M-13,-60 L0,-84 L13,-60 Z" transform="rotate(315)"/>
+    </g>
+
+    <path id="aFull" d="M0,-181 L36,-114 L0,-126 L-36,-114 Z M0,-136 L17,-100 L0,-68 L-17,-100 Z"/>
+    <path id="aL" d="M0,-181 L-36,-114 L0,-126 Z M0,-136 L-17,-100 L0,-68 Z"/>
+    <path id="aR" d="M0,-181 L36,-114 L0,-126 Z M0,-136 L17,-100 L0,-68 Z"/>
+
+    <g id="arrowBlue">
+      <use href="#aFull" fill="#0a0f17" stroke="#0a0f17" stroke-width="16" stroke-linejoin="miter" stroke-miterlimit="6"/>
+      <use href="#aL" fill="#55b0ec"/>
+      <use href="#aR" fill="#2f86c4"/>
+    </g>
+    <g id="arrowGold">
+      <use href="#aFull" fill="#0a0f17" stroke="#0a0f17" stroke-width="16" stroke-linejoin="miter" stroke-miterlimit="6"/>
+      <use href="#aL" fill="#c29c68"/>
+      <use href="#aR" fill="#9a7647"/>
+    </g>
+  </defs>
+
+  <!-- Tablero azul con borde negro -->
+  <rect x="218" y="216" width="588" height="590" rx="34" fill="#1d3a5c" stroke="#0a0f17" stroke-width="10"/>
+  <path fill="#0a1424" stroke="#27476e" stroke-width="3" stroke-linejoin="round"
+        d="M270,238 H755 L783,266 V751 L755,779 H270 L242,751 V266 Z"/>
+
+  <!-- Grid 3x3: celdas de 157, hueco entre celdas = hueco con el borde -->
+  <g fill="none" stroke="#2a4a70" stroke-width="10">
+    <use href="#cellCorner"/>
+    <use href="#cellCorner" transform="matrix(-1 0 0 1 1025 0)"/>
+    <use href="#cellCorner" transform="matrix(1 0 0 -1 0 1017)"/>
+    <use href="#cellCorner" transform="matrix(-1 0 0 -1 1025 1017)"/>
+    <rect x="434" y="254" width="157" height="157" rx="14"/>
+    <rect x="258" y="430" width="157" height="157" rx="14"/>
+    <rect x="434" y="430" width="157" height="157" rx="14"/>
+    <rect x="610" y="430" width="157" height="157" rx="14"/>
+    <rect x="434" y="606" width="157" height="157" rx="14"/>
+  </g>
+
+  <!-- Cartas -->
+  <rect x="285" y="310" width="250" height="380" rx="28" fill="url(#cardBlue)"
+        stroke="#0a0f17" stroke-width="10" transform="rotate(-16 410 500)"/>
+  <rect x="489" y="310" width="250" height="380" rx="28" fill="url(#cardTan)"
+        stroke="#0a0f17" stroke-width="10" transform="rotate(16 614 500)"/>
+
+  <!-- Brújula -->
+  <g transform="translate(512 511)">
+    <use href="#gear" fill="#0a0f17" stroke="#0a0f17" stroke-width="16" stroke-linejoin="miter" stroke-miterlimit="6"/>
+    <use href="#gear" fill="#b4bcc8"/>
+    <circle r="96" fill="#0b1018"/>
+
+    <use href="#sun" fill="#ece6d3"/>
+    <circle r="56" fill="#0b1018"/>
+    <circle r="44" fill="#f3eedf"/>
+
+    <use href="#arrowBlue"/>
+    <use href="#arrowBlue" transform="rotate(180)"/>
+    <use href="#arrowGold" transform="rotate(-90)"/>
+    <use href="#arrowGold" transform="rotate(90)"/>
+  </g>
+</svg>

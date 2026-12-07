@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="720" height="240">
+  <g transform="translate(-7.5 -11) scale(0.5)">
+    <polygon fill="#8c8c8c" points="84,372 228,516 372,372 516,516 660,372 689,401 516,574 372,430 228,574 55,401"/>
+    <polygon fill="#ffff" points="55,241 90,206 130,206 130,166 228,68 372,212 516,68 689,241 689,401 516,228 372,372 228,228 55,401"/>
+  </g>
+  <g font-family="Stack Sans Notch Semibold, Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif">
+    <text x="370" y="150" font-size="118" font-weight="800" letter-spacing="3" fill="#ffff">MUESCA</text>
+    <text x="374" y="228" font-size="58" font-weight="400" letter-spacing="14" fill="#8c8c8c">WORKS</text>
+  </g>
+</svg>
