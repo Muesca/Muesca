@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0A1424">
+    <meta name="description" content="Política de Privacidad / Privacy Policy de Crosslore (io.github.muesca.crosslore) — Muesca Works.">
+    <title>Política de Privacidad — Crosslore | Muesca Works</title>
+    <script>
+        document.documentElement.classList.add("js");
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0A1424;
+            --surface: #111E33;
+            --surface-alt: #0E192B;
+            --border: #243A5E;
+            --text: #F4F6F9;
+            --text-muted: #B4BCC8;
+            --text-soft: #96A3B8;
+            --accent: #55B0EC;
+            --accent-warm: #C29C68;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            line-height: 1.65;
+            padding: 1.5rem 1.25rem 3rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            padding-bottom: 1.25rem;
+            margin-bottom: 1.75rem;
+            border-bottom: 1px solid rgba(36, 58, 94, 0.75);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            padding: 0.35rem 0;
+        }
+
+        .back-link:hover,
+        .back-link:focus-visible {
+            text-decoration: underline;
+            outline: none;
+        }
+
+        .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 0.2rem;
+            gap: 0.15rem;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            padding: 0.4rem 0.85rem;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .lang-btn:hover {
+            color: var(--text);
+        }
+
+        .lang-btn[aria-pressed="true"] {
+            background-color: var(--accent);
+            color: #07101D;
+        }
+
+        .lang-sep {
+            color: var(--border);
+            font-size: 0.85rem;
+            user-select: none;
+        }
+
+        .js .lang-sep {
+            display: none;
+        }
+
+        .doc-header {
+            margin-bottom: 1.75rem;
+        }
+
+        .doc-kicker {
+            color: var(--accent-warm);
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+        }
+
+        h1 {
+            font-size: clamp(1.65rem, 4.5vw, 2.2rem);
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            margin-bottom: 0.75rem;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.65rem 1.25rem;
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1rem 1.15rem;
+            font-size: 0.9rem;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .meta-label {
+            color: var(--text-soft);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .meta-value {
+            color: var(--text);
+            font-weight: 500;
+            word-break: break-word;
+        }
+
+        .meta-value code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.86rem;
+            color: var(--accent);
+        }
+
+        .toc {
+            background-color: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1rem 1.15rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .toc-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-soft);
+            margin-bottom: 0.6rem;
+        }
+
+        .toc-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem 1rem;
+            list-style: none;
+            font-size: 0.9rem;
+        }
+
+        .toc-list a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .toc-list a:hover,
+        .toc-list a:focus-visible {
+            text-decoration: underline;
+            outline: none;
+        }
+
+        section.policy-section {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem 1.35rem;
+            margin-bottom: 1.15rem;
+        }
+
+        h2 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.7rem;
+            padding-bottom: 0.45rem;
+            border-bottom: 1px solid rgba(36, 58, 94, 0.7);
+        }
+
+        p {
+            color: var(--text-muted);
+            font-size: 0.96rem;
+            margin-bottom: 0.75rem;
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        ul {
+            padding-left: 1.25rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 0.75rem;
+        }
+
+        li {
+            margin-bottom: 0.45rem;
+        }
+
+        li:last-child {
+            margin-bottom: 0;
+        }
+
+        strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover,
+        a:focus-visible {
+            text-decoration: underline;
+            outline: none;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 0.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            text-align: left;
+        }
+
+        th,
+        td {
+            padding: 0.65rem 0.75rem;
+            border-bottom: 1px solid rgba(36, 58, 94, 0.7);
+            vertical-align: top;
+        }
+
+        th {
+            color: var(--text);
+            font-weight: 600;
+            background-color: rgba(10, 20, 36, 0.45);
+        }
+
+        td {
+            color: var(--text-muted);
+        }
+
+        .muesca-email {
+            display: inline-block;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--accent-warm);
+            background-color: rgba(194, 156, 104, 0.12);
+            border: 1px dashed var(--accent-warm);
+            border-radius: 6px;
+            padding: 0.25rem 0.55rem;
+            margin: 0.25rem 0;
+            word-break: break-all;
+        }
+
+        .doc-footer {
+            margin-top: 2.25rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(36, 58, 94, 0.75);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.88rem;
+            color: var(--text-soft);
+        }
+
+        .footer-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-muesca {
+            width: 96px;
+            height: auto;
+            opacity: 0.9;
+        }
+
+        .js [data-lang-block] {
+            display: none;
+        }
+
+        html[data-lang="es"].js [data-lang-block="es"] {
+            display: block;
+        }
+
+        html[data-lang="en"].js [data-lang-block="en"] {
+            display: block;
+        }
+
+        html[data-lang="es"].js a[data-lang-block="es"],
+        html[data-lang="en"].js a[data-lang-block="en"] {
+            display: inline-flex;
+        }
+
+        .lang-divider {
+            margin: 2.5rem 0;
+            border: none;
+            border-top: 1px dashed var(--border);
+        }
+
+        .js .lang-divider {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 1.15rem 0.95rem 2.25rem;
+            }
+
+            .meta-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section.policy-section {
+                padding: 1.05rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="top-bar">
+            <a href="index.html?lang=es" class="back-link" data-lang-block="es">&larr; Volver a Crosslore</a>
+            <a href="index.html?lang=en" class="back-link" data-lang-block="en">&larr; Back to Crosslore</a>
+
+            <nav class="lang-switch" aria-label="Selector de idioma / Language selector">
+                <button type="button" class="lang-btn" data-set-lang="es" aria-pressed="true">ES</button>
+                <span class="lang-sep" aria-hidden="true">|</span>
+                <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+            </nav>
+        </header>
+
+        <!-- ==================== ESPAÑOL ==================== -->
+        <main data-lang-block="es" id="es">
+            <div class="doc-header">
+                <p class="doc-kicker">Muesca Works &middot; Información legal</p>
+                <h1>Política de Privacidad</h1>
+                <div class="meta-grid">
+                    <div class="meta-item">
+                        <span class="meta-label">Aplicación</span>
+                        <span class="meta-value">Crosslore</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Identificador de paquete</span>
+                        <span class="meta-value"><code>io.github.muesca.crosslore</code></span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Responsable / Editor</span>
+                        <span class="meta-value">Muesca Works</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Última actualización</span>
+                        <span class="meta-value">Diciembre de 2026</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="toc" aria-label="Índice de secciones">
+                <p class="toc-title">Contenido</p>
+                <ul class="toc-list">
+                    <li><a href="#es-resumen">1. Resumen</a></li>
+                    <li><a href="#es-datos-locales">2. Datos locales y servidores</a></li>
+                    <li><a href="#es-sin-rastreo">3. Sin publicidad ni analítica</a></li>
+                    <li><a href="#es-play-games">4. Google Play Games Services</a></li>
+                    <li><a href="#es-play-billing">5. Google Play Billing</a></li>
+                    <li><a href="#es-eliminacion">6. Conservación y eliminación</a></li>
+                    <li><a href="#es-menores">7. Privacidad infantil</a></li>
+                    <li><a href="#es-contacto">8. Contacto</a></li>
+                </ul>
+            </nav>
+
+            <section class="policy-section" id="es-resumen">
+                <h2>1. Resumen y alcance</h2>
+                <p>
+                    Esta Política de Privacidad describe cómo la aplicación móvil <strong>Crosslore</strong> (paquete <code>io.github.muesca.crosslore</code>), desarrollada y publicada por <strong>Muesca Works</strong>, trata la información de sus usuarios.
+                </p>
+                <p>
+                    Crosslore es un juego de cartas táctico de un jugador diseñado para funcionar principalmente sin conexión (<em>offline</em>). No exige crear cuenta ni iniciar sesión para jugar, no incluye publicidad de terceros ni realiza seguimiento comercial.
+                </p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Función</th>
+                                <th>Uso</th>
+                                <th>Responsable técnico</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Progreso y ajustes locales</td>
+                                <td>Opcional / automático en el dispositivo</td>
+                                <td>Almacenamiento local (sin envío a Muesca Works)</td>
+                            </tr>
+                            <tr>
+                                <td>Google Play Games Services</td>
+                                <td>Opcional (sincronización en la nube)</td>
+                                <td>Google LLC (perfil/alias y Snapshots)</td>
+                            </tr>
+                            <tr>
+                                <td>Google Play Billing</td>
+                                <td>Opcional (compras integradas)</td>
+                                <td>Google LLC (procesamiento de pagos)</td>
+                            </tr>
+                            <tr>
+                                <td>Publicidad y analítica</td>
+                                <td>No utilizada</td>
+                                <td>Ninguno</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="policy-section" id="es-datos-locales">
+                <h2>2. Datos locales, ausencia de cuentas y servidores propios</h2>
+                <p>
+                    <strong>Muesca Works no opera servidores propios, bases de datos remotas ni sistemas de cuentas de usuario.</strong>
+                </p>
+                <p>
+                    El progreso de juego, mazos personalizados, historial de torneos, preferencias visuales o de audio y estado de desbloqueos se almacenan exclusivamente de forma local en la memoria del dispositivo del usuario. Muesca Works no tiene acceso a esos archivos ni los transmite a ningún servidor propio o de terceros.
+                </p>
+            </section>
+
+            <section class="policy-section" id="es-sin-rastreo">
+                <h2>3. Sin publicidad de terceros, analítica ni rastreo</h2>
+                <ul>
+                    <li><strong>Sin anuncios:</strong> Crosslore no integra redes publicitarias ni muestra anuncios de terceros.</li>
+                    <li><strong>Sin SDKs de analítica:</strong> No se incluyen herramientas de telemetría comportamental, atribución publicitaria ni perfiles comerciales.</li>
+                    <li><strong>Sin venta ni cesión de datos:</strong> Muesca Works no recopila, vende, alquila ni comparte datos personales con intermediarios o anunciantes.</li>
+                    <li><strong>Sitio web informativo:</strong> Esta web (<code>https://muesca.github.io/Muesca/</code>) es una página estática alojada en GitHub Pages sin cookies ni scripts de seguimiento propios. GitHub puede registrar datos técnicos estándar de acceso HTTP conforme a su propia declaración de privacidad.</li>
+                </ul>
+            </section>
+
+            <section class="policy-section" id="es-play-games">
+                <h2>4. Google Play Games Services (opcional)</h2>
+                <p>
+                    De manera totalmente voluntaria, el jugador puede vincular su cuenta de <strong>Google Play Games Services</strong> dentro de la aplicación para conservar y sincronizar su progreso entre dispositivos.
+                </p>
+                <ul>
+                    <li><strong>Datos tratados:</strong> Identificador y alias público/perfil de jugador de Google Play Games, así como los datos de partida guardada mediante la API oficial de <strong>Snapshots (Saved Games)</strong>.</li>
+                    <li><strong>Finalidad:</strong> Exclusivamente funcionalidad de la aplicación (identificar la sesión de Play Games y guardar o restaurar el progreso en la nube del propio usuario).</li>
+                    <li><strong>Base de tratamiento y tercero:</strong> Este servicio es proporcionado por Google LLC y se rige por la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidad de Google</a>. Muesca Works no almacena copias independientes de estos datos fuera de la infraestructura oficial de Google Play Games.</li>
+                </ul>
+            </section>
+
+            <section class="policy-section" id="es-play-billing">
+                <h2>5. Google Play Billing y compras integradas (opcional)</h2>
+                <p>
+                    Crosslore puede ofrecer compras integradas opcionales (mazos adicionales y aspectos cosméticos de apoyo, siempre directos y transparentes, sin cajas de botín ni mecánicas de azar).
+                </p>
+                <ul>
+                    <li><strong>Procesamiento por Google Play:</strong> Todas las transacciones se procesan íntegramente a través de <strong>Google Play Billing</strong>.</li>
+                    <li><strong>Sin datos bancarios:</strong> Muesca Works <strong>no solicita, recopila ni almacena</strong> números de tarjeta, datos bancarios, direcciones de facturación ni información financiera personal.</li>
+                    <li><strong>Validación local de derechos:</strong> La aplicación únicamente consulta a Google Play el estado de las compras asociadas a la cuenta de Google Play del dispositivo para habilitar el contenido adquirido.</li>
+                </ul>
+            </section>
+
+            <section class="policy-section" id="es-eliminacion">
+                <h2>6. Conservación y eliminación de datos</h2>
+                <p>
+                    Dado que Muesca Works no mantiene bases de datos propias de usuarios, el control sobre los datos recae directamente en el jugador:
+                </p>
+                <ul>
+                    <li><strong>Eliminar datos locales del dispositivo:</strong> Puedes borrar todos los datos locales guardados en cualquier momento desde los ajustes de Android (<em>Ajustes &gt; Aplicaciones &gt; Crosslore &gt; Almacenamiento &gt; Borrar datos</em>) o desinstalando la aplicación.</li>
+                    <li><strong>Eliminar datos en la nube (Google Play Games):</strong> Puedes revocar el acceso de Crosslore o eliminar los datos guardados en Play Games desde la aplicación <strong>Google Play Juegos</strong> o desde la configuración de tu Cuenta de Google (<em>Datos y privacidad &gt; Aplicaciones y servicios de terceros</em> / configuración de perfil de Play Games).</li>
+                    <li><strong>Registros de compras en Google Play:</strong> El historial oficial de transacciones es gestionado por Google Play de acuerdo con sus propias obligaciones legales y fiscales.</li>
+                </ul>
+            </section>
+
+            <section class="policy-section" id="es-menores">
+                <h2>7. Privacidad infantil</h2>
+                <p>
+                    Crosslore está dirigido a un público general y no está diseñado para recopilar información personal de menores de edad. Al no existir registro propio, chat, redes sociales integradas, publicidad dirigida ni servidores de Muesca Works, no recopilamos deliberadamente datos personales de niños ni de menores por debajo de la edad legal aplicable en cada jurisdicción.
+                </p>
+                <p>
+                    El acceso opcional a Google Play Games Services o a compras mediante Google Play está sujeto a las restricciones de edad y controles parentales configurados en la cuenta de Google del dispositivo. Si eres madre, padre o tutor y consideras que se ha producido algún uso no deseado, puedes escribirnos a la dirección de contacto indicada más abajo.
+                </p>
+            </section>
+
+            <section class="policy-section" id="es-contacto">
+                <h2>8. Cambios en esta política y contacto</h2>
+                <p>
+                    Podemos actualizar esta Política de Privacidad para reflejar mejoras técnicas o cambios normativos. La fecha de la última revisión figura siempre en la cabecera de este documento.
+                </p>
+                <p>
+                    Para cualquier consulta sobre privacidad, soporte técnico o solicitud relacionada con <strong>Crosslore</strong> (<code>io.github.muesca.crosslore</code>), puedes contactar con <strong>Muesca Works</strong> en:
+                </p>
+                <p>
+                    <span class="muesca-email">muescaworks@gmail.com</span>
+                </p>
+            </section>
+        </main>
+
+        <hr class="lang-divider" aria-hidden="true">
+
+        <!-- ==================== ENGLISH ==================== -->
+        <main data-lang-block="en" id="en">
+            <div class="doc-header">
+                <p class="doc-kicker">Muesca Works &middot; Legal Information</p>
+                <h1>Privacy Policy</h1>
+                <div class="meta-grid">
+                    <div class="meta-item">
+                        <span class="meta-label">Application</span>
+                        <span class="meta-value">Crosslore</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Package name</span>
+                        <span class="meta-value"><code>io.github.muesca.crosslore</code></span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Developer / Publisher</span>
+                        <span class="meta-value">Muesca Works</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Last updated</span>
+                        <span class="meta-value">December 2026</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="toc" aria-label="Table of contents">
+                <p class="toc-title">Contents</p>
+                <ul class="toc-list">
+                    <li><a href="#en-overview">1. Overview</a></li>
+                    <li><a href="#en-local-data">2. Local data &amp; servers</a></li>
+                    <li><a href="#en-no-tracking">3. No ads or analytics</a></li>
+                    <li><a href="#en-play-games">4. Google Play Games Services</a></li>
+                    <li><a href="#en-play-billing">5. Google Play Billing</a></li>
+                    <li><a href="#en-deletion">6. Retention &amp; deletion</a></li>
+                    <li><a href="#en-children">7. Children's privacy</a></li>
+                    <li><a href="#en-contact">8. Contact</a></li>
+                </ul>
+            </nav>
+
+            <section class="policy-section" id="en-overview">
+                <h2>1. Overview and Scope</h2>
+                <p>
+                    This Privacy Policy explains how the mobile application <strong>Crosslore</strong> (package: <code>io.github.muesca.crosslore</code>), developed and published by <strong>Muesca Works</strong>, handles user information.
+                </p>
+                <p>
+                    Crosslore is a single-player tactical card game built to work primarily offline. It requires no account registration or sign-in to play, contains no third-party advertising, and performs no commercial tracking.
+                </p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Usage</th>
+                                <th>Data handling</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Local progress &amp; settings</td>
+                                <td>Automatic on your device</td>
+                                <td>Local device storage only (not sent to Muesca Works)</td>
+                            </tr>
+                            <tr>
+                                <td>Google Play Games Services</td>
+                                <td>Optional (cloud save sync)</td>
+                                <td>Google LLC (Play Games profile/alias &amp; Snapshots)</td>
+                            </tr>
+                            <tr>
+                                <td>Google Play Billing</td>
+                                <td>Optional (in-app purchases)</td>
+                                <td>Google LLC (payment processing)</td>
+                            </tr>
+                            <tr>
+                                <td>Advertising &amp; analytics</td>
+                                <td>Not used</td>
+                                <td>None</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="policy-section" id="en-local-data">
+                <h2>2. Local Storage, No Accounts, and No Proprietary Servers</h2>
+                <p>
+                    <strong>Muesca Works does not operate its own servers, remote databases, or user account systems.</strong>
+                </p>
+                <p>
+                    Game progression, custom decks, tournament history, audio/display preferences, and unlock states are stored solely on your own device. Muesca Works does not have access to those local files and does not transmit them to any proprietary or third-party server.
+                </p>
+            </section>
+
+            <section class="policy-section" id="en-no-tracking">
+                <h2>3. No Third-Party Ads, Analytics, or Tracking</h2>
+                <ul>
+                    <li><strong>No advertisements:</strong> Crosslore does not integrate ad networks or display third-party ads.</li>
+                    <li><strong>No analytics SDKs:</strong> The app includes no behavioral telemetry, ad attribution SDKs, or user profiling tools.</li>
+                    <li><strong>No sale or sharing of data:</strong> Muesca Works does not collect, sell, rent, or share personal data with brokers or advertisers.</li>
+                    <li><strong>Official website:</strong> This website (<code>https://muesca.github.io/Muesca/</code>) is a static site hosted on GitHub Pages with no proprietary cookies or tracking scripts. GitHub may process standard HTTP access logs under its own Privacy Statement.</li>
+                </ul>
+            </section>
+
+            <section class="policy-section" id="en-play-games">
+                <h2>4. Google Play Games Services (Optional)</h2>
+                <p>
+                    Players may optionally connect their <strong>Google Play Games Services</strong> account inside the app to back up and synchronize game progress across devices.
+                </p>
+                <ul>
+                    <li><strong>Data processed:</strong> Your Google Play Games player profile/alias (Player ID / Gamer Name) and your saved game state via the official <strong>Snapshots (Saved Games) API</strong>.</li>
+                    <li><strong>Purpose:</strong> Strictly app functionality (identifying your Play Games session and saving or restoring your cloud progress).</li>
+                    <li><strong>Service provider:</strong> This optional feature is provided by Google LLC and governed by the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>. Muesca Works does not store independent copies of this data outside Google Play Games infrastructure.</li>
+                </ul>
+            </section>
+
+            <section class="policy-section" id="en-play-billing">
+                <h2>5. Google Play Billing &amp; In-App Purchases (Optional)</h2>
+                <p>
+                    Crosslore may offer optional in-app purchases (supporter decks and cosmetic skins, sold directly with no loot boxes or randomized rewards).
+                </p>
+                <ul>
+                    <li><strong>Processed by Google Play:</strong> All transactions are handled entirely by <strong>Google Play Billing</strong>.</li>
+                    <li><strong>No banking or payment data:</strong> Muesca Works <strong>does not request, collect, or store</strong> credit card numbers, banking credentials, billing addresses, or personal financial details.</li>
+                    <li><strong>Entitlement verification:</strong> The app only queries Google Play locally for purchase entitlement status associated with the device's Google Play account in order to unlock purchased items.</li>
+                </ul>
+            </section>
+
+            <section class="policy-section" id="en-deletion">
+                <h2>6. Data Retention and Deletion</h2>
+                <p>
+                    Because Muesca Works maintains no user databases, you remain in direct control of your data:
+                </p>
+                <ul>
+                    <li><strong>Delete local device data:</strong> You can delete all locally saved progress at any time via Android Settings (<em>Settings &gt; Apps &gt; Crosslore &gt; Storage &gt; Clear data</em>) or by uninstalling the app.</li>
+                    <li><strong>Delete cloud save data (Google Play Games):</strong> You can revoke Crosslore's access or delete Play Games saved data from the <strong>Google Play Games</strong> app or your Google Account settings (<em>Data &amp; privacy &gt; Third-party apps &amp; services</em> / Play Games profile settings).</li>
+                    <li><strong>Google Play purchase records:</strong> Official transaction records are retained by Google Play in accordance with Google's legal and tax obligations.</li>
+                </ul>
+            </section>
+
+            <section class="policy-section" id="en-children">
+                <h2>7. Children's Privacy</h2>
+                <p>
+                    Crosslore is intended for a general audience and is not designed to collect personal data from children. Because the app has no proprietary accounts, chat, social features, targeted advertising, or Muesca Works servers, we do not knowingly collect personal information from children under the applicable age threshold in your jurisdiction.
+                </p>
+                <p>
+                    Optional use of Google Play Games Services or Google Play Billing is subject to the age requirements and parental controls configured on the device's Google account. If you are a parent or guardian and have any privacy concern, please contact us at the email address below.
+                </p>
+            </section>
+
+            <section class="policy-section" id="en-contact">
+                <h2>8. Policy Updates and Contact</h2>
+                <p>
+                    We may update this Privacy Policy to reflect technical or regulatory updates. The latest revision date is always shown at the top of this page.
+                </p>
+                <p>
+                    For privacy inquiries, support, or requests regarding <strong>Crosslore</strong> (<code>io.github.muesca.crosslore</code>), please contact <strong>Muesca Works</strong> at:
+                </p>
+                <p>
+                    <span class="muesca-email">muescaworks@gmail.com</span>
+                </p>
+            </section>
+        </main>
+
+        <footer class="doc-footer">
+            <div class="footer-brand">
+                <img src="logo-muesca.svg" alt="Muesca Works" class="logo-muesca">
+                <span>&copy; 2026 Muesca Works</span>
+            </div>
+            <div>
+                <a href="index.html?lang=es" data-lang-block="es">Inicio de Crosslore</a>
+                <a href="index.html?lang=en" data-lang-block="en">Crosslore Home</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var buttons = document.querySelectorAll("[data-set-lang]");
+            var titles = {
+                es: "Política de Privacidad — Crosslore | Muesca Works",
+                en: "Privacy Policy — Crosslore | Muesca Works"
+            };
+
+            function detectInitialLang() {
+                var params = new URLSearchParams(window.location.search);
+                var queryLang = params.get("lang");
+                if (queryLang === "es" || queryLang === "en") {
+                    return queryLang;
+                }
+                if (window.location.hash && window.location.hash.indexOf("#en") === 0) {
+                    return "en";
+                }
+                if (window.location.hash && window.location.hash.indexOf("#es") === 0) {
+                    return "es";
+                }
+                var navLang = (navigator.language || "es").toLowerCase();
+                return navLang.indexOf("es") === 0 ? "es" : "en";
+            }
+
+            function setLang(lang) {
+                root.setAttribute("data-lang", lang);
+                root.setAttribute("lang", lang);
+                document.title = titles[lang];
+                buttons.forEach(function (btn) {
+                    var active = btn.getAttribute("data-set-lang") === lang;
+                    btn.setAttribute("aria-pressed", active ? "true" : "false");
+                });
+            }
+
+            buttons.forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    setLang(btn.getAttribute("data-set-lang"));
+                });
+            });
+
+            setLang(detectInitialLang());
+        })();
+    </script>
+</body>
+</html>

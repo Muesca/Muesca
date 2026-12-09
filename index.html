@@ -1,62 +1,358 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coming Soon</title>
+    <meta name="theme-color" content="#0A1424">
+    <meta name="description" content="Crosslore — Juego de cartas táctico 3x3 sin azar ni publicidad por Muesca Works. Próximamente en Google Play.">
+    <title>Crosslore — Muesca Works</title>
+    <script>
+        document.documentElement.classList.add("js");
+    </script>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
+
+        :root {
+            --bg: #0A1424;
+            --surface: #111E33;
+            --border: #243A5E;
+            --text: #F4F6F9;
+            --text-muted: #B4BCC8;
+            --accent: #55B0EC;
+            --accent-warm: #C29C68;
+        }
+
         body {
-            background-color: #0A1424;
-            color: #FFFFFF;
+            background-color: var(--bg);
+            color: var(--text);
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem 1.25rem 2rem;
+            line-height: 1.6;
+        }
+
+        .top-bar {
+            width: 100%;
+            max-width: 680px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 0.2rem;
+            gap: 0.15rem;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            padding: 0.4rem 0.85rem;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .lang-btn:hover {
+            color: var(--text);
+        }
+
+        .lang-btn[aria-pressed="true"] {
+            background-color: var(--accent);
+            color: #07101D;
+        }
+
+        .lang-sep {
+            color: var(--border);
+            font-size: 0.85rem;
+            user-select: none;
+        }
+
+        .js .lang-sep {
+            display: none;
+        }
+
+        .hero {
+            width: 100%;
+            max-width: 620px;
+            display: flex;
+            flex-direction: column;
             align-items: center;
             text-align: center;
-            padding: 2rem;
+            margin: 2rem 0;
         }
+
         .logo-juego {
-            max-width: 320px;
-            width: 80%;
+            width: min(240px, 62vw);
             height: auto;
-            margin-bottom: 2.5rem;
+            margin-bottom: 1.75rem;
         }
-        .texto-en {
-            font-size: 1.5rem;
+
+        .titulo {
+            font-size: clamp(1.9rem, 5vw, 2.5rem);
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 0.85rem;
+        }
+
+        .estado-badge {
+            display: inline-block;
+            border: 1px solid var(--accent-warm);
+            color: var(--accent-warm);
+            background-color: rgba(194, 156, 104, 0.08);
+            font-size: 0.85rem;
             font-weight: 600;
-            letter-spacing: 0.08em;
-            margin-bottom: 0.5rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 0.4rem 0.95rem;
+            border-radius: 999px;
+            margin-bottom: 1.5rem;
         }
-        .texto-es {
-            font-size: 1.1rem;
-            font-weight: 400;
-            opacity: 0.8;
-            letter-spacing: 0.05em;
-            margin-bottom: 3.5rem;
+
+        .descripcion {
+            font-size: clamp(1rem, 2.6vw, 1.12rem);
+            color: var(--text-muted);
+            max-width: 52ch;
+            margin-bottom: 1.75rem;
         }
+
+        .pilares {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.75rem;
+            width: 100%;
+            margin-bottom: 2.25rem;
+        }
+
+        .pilar {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.9rem 0.75rem;
+            text-align: center;
+        }
+
+        .pilar-titulo {
+            display: block;
+            color: var(--text);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .pilar-detalle {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            line-height: 1.4;
+        }
+
+        .pie {
+            width: 100%;
+            max-width: 680px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.1rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(36, 58, 94, 0.7);
+            text-align: center;
+        }
+
         .logo-muesca {
-            max-width: 120px;
-            width: 40%;
+            width: min(135px, 38vw);
             height: auto;
-            opacity: 0.9;
+            opacity: 0.92;
+        }
+
+        .pie-enlaces {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem 1.25rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .pie-enlaces a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.25rem 0.1rem;
+        }
+
+        .pie-enlaces a:hover,
+        .pie-enlaces a:focus-visible {
+            text-decoration: underline;
+            outline: none;
+        }
+
+        .js [data-lang-block] {
+            display: none;
+        }
+
+        html[data-lang="es"].js [data-lang-block="es"] {
+            display: block;
+        }
+
+        html[data-lang="en"].js [data-lang-block="en"] {
+            display: block;
+        }
+
+        html[data-lang="es"].js .pilares[data-lang-block="es"],
+        html[data-lang="en"].js .pilares[data-lang-block="en"] {
+            display: grid;
+        }
+
+        html[data-lang="es"].js a[data-lang-block="es"],
+        html[data-lang="en"].js a[data-lang-block="en"],
+        html[data-lang="es"].js span[data-lang-block="es"],
+        html[data-lang="en"].js span[data-lang-block="en"] {
+            display: inline;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 1.25rem 1rem 1.75rem;
+            }
+
+            .hero {
+                margin: 1.5rem 0;
+            }
+
+            .pilares {
+                grid-template-columns: 1fr;
+                gap: 0.65rem;
+            }
+
+            .pilar {
+                padding: 0.8rem 1rem;
+            }
         }
     </style>
 </head>
 <body>
 
-    <img src="logo-juego.svg" alt="Logo del juego" class="logo-juego">
-    
-    <p class="texto-en">Coming soon ...</p>
-    <p class="texto-es">Próximamente ...</p>
-    
-    <img src="logo-muesca.svg" alt="Logo de Muesca Works" class="logo-muesca">
+    <header class="top-bar">
+        <nav class="lang-switch" aria-label="Selector de idioma / Language selector">
+            <button type="button" class="lang-btn" data-set-lang="es" aria-pressed="true">ES</button>
+            <span class="lang-sep" aria-hidden="true">|</span>
+            <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </nav>
+    </header>
 
+    <main class="hero">
+        <img src="logo-juego.svg" alt="Logo de Crosslore" class="logo-juego">
+
+        <h1 class="titulo">Crosslore</h1>
+
+        <p class="estado-badge" data-lang-block="es">Próximamente en Google Play</p>
+        <p class="estado-badge" data-lang-block="en">Coming soon on Google Play</p>
+
+        <p class="descripcion" data-lang-block="es">
+            Juego de cartas táctico en tablero 3×3 sin azar ni publicidad. Construye o elige tu mazo, domina las flechas de captura y vence con estrategia pura.
+        </p>
+        <p class="descripcion" data-lang-block="en">
+            Tactical 3×3 card game with no randomness and no ads. Choose or build your deck, master capture arrows, and win through pure strategy.
+        </p>
+
+        <section class="pilares" data-lang-block="es" aria-label="Características principales">
+            <div class="pilar">
+                <span class="pilar-titulo">Tablero 3×3</span>
+                <span class="pilar-detalle">Duelos rápidos de 15 cartas con captura posicional.</span>
+            </div>
+            <div class="pilar">
+                <span class="pilar-titulo">Sin azar</span>
+                <span class="pilar-detalle">Combate determinista y diseño sin cajas de botín.</span>
+            </div>
+            <div class="pilar">
+                <span class="pilar-titulo">Sin publicidad</span>
+                <span class="pilar-detalle">Partidas offline sin anuncios ni rastreo comercial.</span>
+            </div>
+        </section>
+
+        <section class="pilares" data-lang-block="en" aria-label="Key features">
+            <div class="pilar">
+                <span class="pilar-titulo">3×3 Board</span>
+                <span class="pilar-detalle">Fast 15-card duels driven by positional capture.</span>
+            </div>
+            <div class="pilar">
+                <span class="pilar-titulo">Zero randomness</span>
+                <span class="pilar-detalle">Deterministic combat with no loot boxes or gacha.</span>
+            </div>
+            <div class="pilar">
+                <span class="pilar-titulo">Ad-free</span>
+                <span class="pilar-detalle">Offline-ready matches with no ads or commercial tracking.</span>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <img src="logo-muesca.svg" alt="Muesca Works" class="logo-muesca">
+        <div class="pie-enlaces">
+            <span>&copy; 2026 Muesca Works</span>
+            <a id="privacy-link-es" href="privacidad.html?lang=es" data-lang-block="es">Política de Privacidad</a>
+            <a id="privacy-link-en" href="privacidad.html?lang=en" data-lang-block="en">Privacy Policy</a>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var buttons = document.querySelectorAll("[data-set-lang]");
+            var titles = {
+                es: "Crosslore — Próximamente | Muesca Works",
+                en: "Crosslore — Coming Soon | Muesca Works"
+            };
+
+            function detectInitialLang() {
+                var params = new URLSearchParams(window.location.search);
+                var queryLang = params.get("lang");
+                if (queryLang === "es" || queryLang === "en") {
+                    return queryLang;
+                }
+                var navLang = (navigator.language || "es").toLowerCase();
+                return navLang.indexOf("es") === 0 ? "es" : "en";
+            }
+
+            function setLang(lang) {
+                root.setAttribute("data-lang", lang);
+                root.setAttribute("lang", lang);
+                document.title = titles[lang];
+                buttons.forEach(function (btn) {
+                    var active = btn.getAttribute("data-set-lang") === lang;
+                    btn.setAttribute("aria-pressed", active ? "true" : "false");
+                });
+            }
+
+            buttons.forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    setLang(btn.getAttribute("data-set-lang"));
+                });
+            });
+
+            setLang(detectInitialLang());
+        })();
+    </script>
 </body>
 </html>
