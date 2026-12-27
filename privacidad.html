@@ -418,7 +418,7 @@
                 <ul class="toc-list">
                     <li><a href="#es-resumen">1. Resumen</a></li>
                     <li><a href="#es-datos-locales">2. Datos locales y servidores</a></li>
-                    <li><a href="#es-sin-rastreo">3. Sin publicidad ni analítica</a></li>
+                    <li><a href="#es-sin-rastreo">3. Sin publicidad ni analítica de terceros</a></li>
                     <li><a href="#es-play-games">4. Google Play Games Services</a></li>
                     <li><a href="#es-play-billing">5. Google Play Billing</a></li>
                     <li><a href="#es-eliminacion">6. Conservación y eliminación</a></li>
@@ -434,6 +434,9 @@
                 </p>
                 <p>
                     Crosslore es un juego de cartas táctico de un jugador diseñado para funcionar principalmente sin conexión (<em>offline</em>). No exige crear cuenta ni iniciar sesión para jugar, no incluye publicidad de terceros ni realiza seguimiento comercial.
+                </p>
+                <p>
+                    Crosslore no muestra anuncios, no vende datos y no tiene servidores propios de Muesca Works. Si inicias sesión en Google Play Games Services, la app puede usar sus servicios para el guardado en la nube y para enviar 20 contadores de uso pensados solo para ajustar el equilibrio del juego. Puedes desactivar esos contadores cuando quieras en Ajustes.
                 </p>
                 <div class="table-wrap">
                     <table>
@@ -452,8 +455,8 @@
                             </tr>
                             <tr>
                                 <td>Google Play Games Services</td>
-                                <td>Opcional (sincronización en la nube)</td>
-                                <td>Google LLC (perfil/alias y Snapshots)</td>
+                                <td>Opcional (sincronización en la nube y contadores de balance)</td>
+                                <td>Google LLC (perfil/alias, Snapshots y 20 contadores de eventos)</td>
                             </tr>
                             <tr>
                                 <td>Google Play Billing</td>
@@ -481,13 +484,16 @@
             </section>
 
             <section class="policy-section" id="es-sin-rastreo">
-                <h2>3. Sin publicidad de terceros, analítica ni rastreo</h2>
+                <h2>3. Sin publicidad de terceros ni analítica de terceros</h2>
                 <ul>
                     <li><strong>Sin anuncios:</strong> Crosslore no integra redes publicitarias ni muestra anuncios de terceros.</li>
-                    <li><strong>Sin SDKs de analítica:</strong> No se incluyen herramientas de telemetría comportamental, atribución publicitaria ni perfiles comerciales.</li>
+                    <li><strong>Sin SDKs de analítica de terceros:</strong> No se incluyen herramientas de telemetría comportamental de terceros, atribución publicitaria ni perfiles comerciales. La única excepción opcional son los 20 contadores de balance enviados vía Google Play Games Events que se describen a continuación.</li>
                     <li><strong>Sin venta ni cesión de datos:</strong> Muesca Works no recopila, vende, alquila ni comparte datos personales con intermediarios o anunciantes.</li>
                     <li><strong>Sitio web informativo:</strong> Esta web (<code>https://muesca.github.io/Muesca/</code>) es una página estática alojada en GitHub Pages sin cookies ni scripts de seguimiento propios. GitHub puede registrar datos técnicos estándar de acceso HTTP conforme a su propia declaración de privacidad.</li>
                 </ul>
+                <p>
+                    Si tienes activada la opción «Estadísticas de balance (Google Play)» y una sesión iniciada en Google Play Games Services, la app envía a Google Play Games 20 contadores numéricos sobre el progreso del tutorial, el resultado según dificultad de la IA, el modo jugado, los abandonos, los torneos de Carrera terminados, la compra de mazos con monedas del juego y la creación de variantes en La Forja. Google Play Games vincula estos eventos a tu ID de jugador dentro de su plataforma. Los usamos solo para revisar la dificultad y el ritmo de progresión, no para publicidad ni perfiles comerciales.
+                </p>
             </section>
 
             <section class="policy-section" id="es-play-games">
@@ -496,8 +502,9 @@
                     De manera totalmente voluntaria, el jugador puede vincular su cuenta de <strong>Google Play Games Services</strong> dentro de la aplicación para conservar y sincronizar su progreso entre dispositivos.
                 </p>
                 <ul>
-                    <li><strong>Datos tratados:</strong> Identificador y alias público/perfil de jugador de Google Play Games, así como los datos de partida guardada mediante la API oficial de <strong>Snapshots (Saved Games)</strong>.</li>
-                    <li><strong>Finalidad:</strong> Exclusivamente funcionalidad de la aplicación (identificar la sesión de Play Games y guardar o restaurar el progreso en la nube del propio usuario).</li>
+                    <li><strong>Datos tratados:</strong> Identificador y alias público/perfil de jugador de Google Play Games, así como los datos de partida guardada mediante la API oficial de <strong>Snapshots (Saved Games)</strong>. Si «Estadísticas de balance (Google Play)» está activada, también se envían 20 contadores numéricos agregados vía Google Play Games Events (progreso del tutorial, resultados según dificultad de la IA, modo jugado, abandonos, torneos de Carrera terminados, compra de mazos con monedas del juego y creación de variantes en La Forja), vinculados a tu ID de jugador dentro de la plataforma de Google Play Games.</li>
+                    <li><strong>Finalidad:</strong> Funcionalidad de la aplicación (identificar la sesión de Play Games y guardar o restaurar el progreso en la nube del propio usuario) y, en su caso, revisar la dificultad y el ritmo de progresión para ajustar el equilibrio del juego; nunca publicidad ni perfiles comerciales.</li>
+                    <li><strong>Control y desactivación:</strong> Puedes desactivar el envío en cualquier momento desde Ajustes &gt; Juego &gt; Estadísticas de balance (Google Play). Si el interruptor está apagado, Crosslore deja de enviar eventos desde ese momento. También puedes gestionar los datos asociados a tu perfil desde la aplicación Google Play Juegos o desde tu Cuenta de Google.</li>
                     <li><strong>Base de tratamiento y tercero:</strong> Este servicio es proporcionado por Google LLC y se rige por la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidad de Google</a>. Muesca Works no almacena copias independientes de estos datos fuera de la infraestructura oficial de Google Play Games.</li>
                 </ul>
             </section>
@@ -582,7 +589,7 @@
                 <ul class="toc-list">
                     <li><a href="#en-overview">1. Overview</a></li>
                     <li><a href="#en-local-data">2. Local data &amp; servers</a></li>
-                    <li><a href="#en-no-tracking">3. No ads or analytics</a></li>
+                    <li><a href="#en-no-tracking">3. No ads or third-party analytics</a></li>
                     <li><a href="#en-play-games">4. Google Play Games Services</a></li>
                     <li><a href="#en-play-billing">5. Google Play Billing</a></li>
                     <li><a href="#en-deletion">6. Retention &amp; deletion</a></li>
@@ -598,6 +605,9 @@
                 </p>
                 <p>
                     Crosslore is a single-player tactical card game built to work primarily offline. It requires no account registration or sign-in to play, contains no third-party advertising, and performs no commercial tracking.
+                </p>
+                <p>
+                    Crosslore has no ads, does not sell data, and does not run Muesca Works servers. If you sign in to Google Play Games Services, the app can use those services for cloud saves and to send 20 usage counters meant only to tune game balance. You can turn those counters off anytime in Settings.
                 </p>
                 <div class="table-wrap">
                     <table>
@@ -616,8 +626,8 @@
                             </tr>
                             <tr>
                                 <td>Google Play Games Services</td>
-                                <td>Optional (cloud save sync)</td>
-                                <td>Google LLC (Play Games profile/alias &amp; Snapshots)</td>
+                                <td>Optional (cloud save sync and balance counters)</td>
+                                <td>Google LLC (Play Games profile/alias, Snapshots &amp; 20 event counters)</td>
                             </tr>
                             <tr>
                                 <td>Google Play Billing</td>
@@ -645,13 +655,16 @@
             </section>
 
             <section class="policy-section" id="en-no-tracking">
-                <h2>3. No Third-Party Ads, Analytics, or Tracking</h2>
+                <h2>3. No Third-Party Ads or Third-Party Analytics</h2>
                 <ul>
                     <li><strong>No advertisements:</strong> Crosslore does not integrate ad networks or display third-party ads.</li>
-                    <li><strong>No analytics SDKs:</strong> The app includes no behavioral telemetry, ad attribution SDKs, or user profiling tools.</li>
+                    <li><strong>No third-party analytics SDKs:</strong> The app includes no third-party behavioral telemetry, ad attribution SDKs, or user profiling tools. The only optional exception is the 20 balance counters sent via Google Play Games Events described below.</li>
                     <li><strong>No sale or sharing of data:</strong> Muesca Works does not collect, sell, rent, or share personal data with brokers or advertisers.</li>
                     <li><strong>Official website:</strong> This website (<code>https://muesca.github.io/Muesca/</code>) is a static site hosted on GitHub Pages with no proprietary cookies or tracking scripts. GitHub may process standard HTTP access logs under its own Privacy Statement.</li>
                 </ul>
+                <p>
+                    When «Balance statistics (Google Play)» is turned on and you are signed in to Google Play Games Services, the app sends Google Play Games 20 numeric counters covering tutorial progress, match results by AI difficulty, mode played, abandoned matches, finished Career tournaments, decks unlocked with in-game coins, and new variants created in The Forge. Google Play Games links these events to your player ID inside its platform. We use them only to check difficulty and progression pacing, not for ads or marketing profiles.
+                </p>
             </section>
 
             <section class="policy-section" id="en-play-games">
@@ -660,8 +673,9 @@
                     Players may optionally connect their <strong>Google Play Games Services</strong> account inside the app to back up and synchronize game progress across devices.
                 </p>
                 <ul>
-                    <li><strong>Data processed:</strong> Your Google Play Games player profile/alias (Player ID / Gamer Name) and your saved game state via the official <strong>Snapshots (Saved Games) API</strong>.</li>
-                    <li><strong>Purpose:</strong> Strictly app functionality (identifying your Play Games session and saving or restoring your cloud progress).</li>
+                    <li><strong>Data processed:</strong> Your Google Play Games player profile/alias (Player ID / Gamer Name) and your saved game state via the official <strong>Snapshots (Saved Games) API</strong>. If «Balance statistics (Google Play)» is turned on, the app also sends 20 numeric counters aggregated via Google Play Games Events (tutorial progress, match results by AI difficulty, mode played, abandoned matches, finished Career tournaments, decks unlocked with in-game coins, and new variants created in The Forge), linked to your player ID inside the Google Play Games platform.</li>
+                    <li><strong>Purpose:</strong> App functionality (identifying your Play Games session and saving or restoring your cloud progress) and, where enabled, checking difficulty and progression pacing to tune game balance; never ads or marketing profiles.</li>
+                    <li><strong>Control and disabling:</strong> You can turn this off anytime under Settings &gt; Game &gt; Balance statistics (Google Play). Once switched off, Crosslore stops sending events immediately. You can also manage profile data from the Google Play Games app or your Google Account settings.</li>
                     <li><strong>Service provider:</strong> This optional feature is provided by Google LLC and governed by the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>. Muesca Works does not store independent copies of this data outside Google Play Games infrastructure.</li>
                 </ul>
             </section>
