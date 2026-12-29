@@ -4,8 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0A1424">
-    <meta name="description" content="Crosslore — Juego de cartas táctico 3x3 sin azar ni publicidad por Muesca Works. Próximamente en Google Play.">
-    <title>Crosslore — Muesca Works</title>
+    <meta name="description" content="Crosslore — Juego de cartas táctico 3×3 sin azar ni publicidad por Muesca Works. Ya disponible en Google Play.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://muesca.github.io/Muesca/">
+    <meta property="og:title" content="Crosslore — Disponible en Google Play | Muesca Works">
+    <meta property="og:description" content="Juego de cartas táctico en tablero 3×3 sin azar ni publicidad. Ya disponible en Google Play.">
+    <meta property="og:image" content="https://muesca.github.io/Muesca/assets/feature_graphic.png">
+    <link rel="icon" type="image/png" href="assets/icono_crosslore.png">
+    <title>Crosslore — Disponible en Google Play | Muesca Works</title>
     <script>
         document.documentElement.classList.add("js");
     </script>
@@ -19,11 +25,13 @@
         :root {
             --bg: #0A1424;
             --surface: #111E33;
+            --surface-hover: #162640;
             --border: #243A5E;
             --text: #F4F6F9;
             --text-muted: #B4BCC8;
             --accent: #55B0EC;
             --accent-warm: #C29C68;
+            --available: #4ADE80;
         }
 
         body {
@@ -34,14 +42,13 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: space-between;
-            padding: 1.5rem 1.25rem 2rem;
+            padding: 1.5rem 1.25rem 2.5rem;
             line-height: 1.6;
         }
 
         .top-bar {
             width: 100%;
-            max-width: 680px;
+            max-width: 720px;
             display: flex;
             justify-content: flex-end;
             align-items: center;
@@ -90,85 +97,322 @@
             display: none;
         }
 
+        .main-content {
+            width: 100%;
+            max-width: 720px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 1.5rem 0 2.5rem;
+            gap: 2rem;
+        }
+
         .hero {
             width: 100%;
-            max-width: 620px;
+            max-width: 660px;
             display: flex;
             flex-direction: column;
             align-items: center;
             text-align: center;
-            margin: 2rem 0;
         }
 
         .logo-juego {
-            width: min(240px, 62vw);
+            width: min(148px, 40vw);
             height: auto;
-            margin-bottom: 1.75rem;
+            margin-bottom: 1.25rem;
         }
 
         .titulo {
-            font-size: clamp(1.9rem, 5vw, 2.5rem);
+            font-size: clamp(2rem, 5vw, 2.75rem);
             font-weight: 700;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
-            margin-bottom: 0.85rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .lema {
+            font-size: 0.95rem;
+            color: var(--accent-warm);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 1.15rem;
         }
 
         .estado-badge {
-            display: inline-block;
-            border: 1px solid var(--accent-warm);
-            color: var(--accent-warm);
-            background-color: rgba(194, 156, 104, 0.08);
-            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid rgba(74, 222, 128, 0.45);
+            color: var(--available);
+            background-color: rgba(74, 222, 128, 0.08);
+            font-size: 0.82rem;
             font-weight: 600;
             letter-spacing: 0.06em;
             text-transform: uppercase;
-            padding: 0.4rem 0.95rem;
+            padding: 0.35rem 0.9rem;
             border-radius: 999px;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .estado-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--available);
+            flex-shrink: 0;
         }
 
         .descripcion {
-            font-size: clamp(1rem, 2.6vw, 1.12rem);
+            font-size: clamp(1rem, 2.5vw, 1.12rem);
             color: var(--text-muted);
-            max-width: 52ch;
-            margin-bottom: 1.75rem;
+            max-width: 56ch;
+            margin-bottom: 1.65rem;
+        }
+
+        .cta-grupo {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.85rem;
+        }
+
+        .cta-play {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background-color: var(--accent-warm);
+            color: #091220;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.02em;
+            padding: 0.85rem 1.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+
+        .cta-play:hover,
+        .cta-play:focus-visible {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .cta-play svg {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+        }
+
+        .cta-play-texto {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            line-height: 1.15;
+            text-align: left;
+        }
+
+        .cta-play-eyebrow {
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.85;
+        }
+
+        .cta-play-label {
+            font-size: 1.02rem;
+            font-weight: 700;
+        }
+
+        .banner-wrap {
+            width: 100%;
+            max-width: 720px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background-color: var(--surface);
+        }
+
+        .banner-img {
+            display: block;
+            width: 100%;
+            height: auto;
         }
 
         .pilares {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 0.75rem;
+            gap: 0.85rem;
             width: 100%;
-            margin-bottom: 2.25rem;
+            max-width: 720px;
         }
 
         .pilar {
             background-color: var(--surface);
             border: 1px solid var(--border);
             border-radius: 10px;
-            padding: 0.9rem 0.75rem;
+            padding: 1rem 0.9rem;
             text-align: center;
         }
 
         .pilar-titulo {
             display: block;
             color: var(--text);
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             font-weight: 600;
-            margin-bottom: 0.25rem;
+            margin-bottom: 0.3rem;
         }
 
         .pilar-detalle {
             display: block;
             color: var(--text-muted);
-            font-size: 0.82rem;
-            line-height: 1.4;
+            font-size: 0.85rem;
+            line-height: 1.45;
+        }
+
+        .galeria {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.15rem;
+        }
+
+        .seccion-titulo {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text);
+            text-align: center;
+        }
+
+        .capturas-grid {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 0.35rem;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border) transparent;
+        }
+
+        .captura-btn {
+            flex: 0 0 156px;
+            scroll-snap-align: start;
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.35rem;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-family: inherit;
+            transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .captura-btn:hover,
+        .captura-btn:focus-visible {
+            border-color: var(--accent);
+            background-color: var(--surface-hover);
+            transform: translateY(-2px);
+            color: var(--text);
+            outline: none;
+        }
+
+        .captura-img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 9 / 16;
+            object-fit: cover;
+            border-radius: 8px;
+            background-color: #091220;
+        }
+
+        .captura-pie {
+            font-size: 0.78rem;
+            font-weight: 500;
+            padding: 0 0.25rem 0.2rem;
+        }
+
+        dialog.lightbox {
+            margin: auto;
+            background-color: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 0;
+            max-width: min(92vw, 440px);
+            max-height: 94vh;
+        }
+
+        dialog.lightbox::backdrop {
+            background-color: rgba(5, 10, 18, 0.85);
+        }
+
+        .lightbox-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem;
+        }
+
+        .lightbox-img {
+            display: block;
+            max-width: 100%;
+            max-height: 76vh;
+            width: auto;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .lightbox-bar {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .lightbox-caption {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .lightbox-close {
+            background-color: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.4rem 0.85rem;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .lightbox-close:hover,
+        .lightbox-close:focus-visible {
+            border-color: var(--accent);
+            color: var(--accent);
+            outline: none;
         }
 
         .pie {
             width: 100%;
-            max-width: 680px;
+            max-width: 720px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -219,25 +463,48 @@
             display: block;
         }
 
+        html[data-lang="es"].js .estado-badge[data-lang-block="es"],
+        html[data-lang="en"].js .estado-badge[data-lang-block="en"],
+        html[data-lang="es"].js .cta-play[data-lang-block="es"],
+        html[data-lang="en"].js .cta-play[data-lang-block="en"] {
+            display: inline-flex;
+        }
+
         html[data-lang="es"].js .pilares[data-lang-block="es"],
         html[data-lang="en"].js .pilares[data-lang-block="en"] {
             display: grid;
         }
 
-        html[data-lang="es"].js a[data-lang-block="es"],
-        html[data-lang="en"].js a[data-lang-block="en"],
+        html[data-lang="es"].js .capturas-grid[data-lang-block="es"],
+        html[data-lang="en"].js .capturas-grid[data-lang-block="en"] {
+            display: flex;
+        }
+
+        html[data-lang="es"].js a[data-lang-block="es"]:not(.cta-play),
+        html[data-lang="en"].js a[data-lang-block="en"]:not(.cta-play),
         html[data-lang="es"].js span[data-lang-block="es"],
         html[data-lang="en"].js span[data-lang-block="en"] {
             display: inline;
         }
 
-        @media (max-width: 600px) {
-            body {
-                padding: 1.25rem 1rem 1.75rem;
+        @media (max-width: 680px) {
+            .capturas-grid {
+                justify-content: flex-start;
             }
 
-            .hero {
-                margin: 1.5rem 0;
+            .captura-btn {
+                flex: 0 0 136px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 1.25rem 1rem 2rem;
+            }
+
+            .main-content {
+                margin: 1.25rem 0 2rem;
+                gap: 1.85rem;
             }
 
             .pilares {
@@ -246,7 +513,7 @@
             }
 
             .pilar {
-                padding: 0.8rem 1rem;
+                padding: 0.85rem 1rem;
             }
         }
     </style>
@@ -261,56 +528,145 @@
         </nav>
     </header>
 
-    <main class="hero">
-        <img src="logo-juego.svg" alt="Logo de Crosslore" class="logo-juego">
+    <main class="main-content">
+        <section class="hero">
+            <img src="logo-juego.svg" alt="Logo de Crosslore" class="logo-juego">
 
-        <h1 class="titulo">Crosslore</h1>
+            <h1 class="titulo">Crosslore</h1>
+            <p class="lema" data-lang-block="es">Muchos mundos &middot; Un campeón</p>
+            <p class="lema" data-lang-block="en">Many worlds &middot; One champion</p>
 
-        <p class="estado-badge" data-lang-block="es">Próximamente en Google Play</p>
-        <p class="estado-badge" data-lang-block="en">Coming soon on Google Play</p>
+            <p class="estado-badge" data-lang-block="es">
+                <span class="estado-dot" aria-hidden="true"></span>
+                Ya disponible en Google Play
+            </p>
+            <p class="estado-badge" data-lang-block="en">
+                <span class="estado-dot" aria-hidden="true"></span>
+                Available now on Google Play
+            </p>
 
-        <p class="descripcion" data-lang-block="es">
-            Juego de cartas táctico en tablero 3×3 sin azar ni publicidad. Construye o elige tu mazo, domina las flechas de captura y vence con estrategia pura.
-        </p>
-        <p class="descripcion" data-lang-block="en">
-            Tactical 3×3 card game with no randomness and no ads. Choose or build your deck, master capture arrows, and win through pure strategy.
-        </p>
+            <p class="descripcion" data-lang-block="es">
+                Juego de cartas táctico en tablero 3×3 sin azar ni publicidad. Elige entre 20 mazos o forja el tuyo, domina las flechas de captura y compite en el Modo Carrera.
+            </p>
+            <p class="descripcion" data-lang-block="en">
+                Tactical 3×3 card game with no randomness and no ads. Choose from 20 decks or forge your own, master capture arrows, and compete in Career Mode.
+            </p>
+
+            <div class="cta-grupo">
+                <a class="cta-play" href="https://play.google.com/store/apps/details?id=io.github.muesca.crosslore" target="_blank" rel="noopener noreferrer" data-lang-block="es">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                        <path d="M3.61 1.814L13.793 12 3.61 22.186a1.47 1.47 0 0 1-.61-1.2V3.014c0-.485.228-.926.61-1.2zm11.24 11.24l2.927 2.927-11.86 6.765 8.933-9.692zm3.822-2.18l2.587 1.475c.988.564.988 1.738 0 2.302l-2.587 1.475-3.257-3.126 3.257-2.126zm-3.822-.814L5.917.368 17.777 7.133 14.85 10.06z"/>
+                    </svg>
+                    <span class="cta-play-texto">
+                        <span class="cta-play-eyebrow">Google Play</span>
+                        <span class="cta-play-label">Descargar en Google Play</span>
+                    </span>
+                </a>
+                <a class="cta-play" href="https://play.google.com/store/apps/details?id=io.github.muesca.crosslore" target="_blank" rel="noopener noreferrer" data-lang-block="en">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                        <path d="M3.61 1.814L13.793 12 3.61 22.186a1.47 1.47 0 0 1-.61-1.2V3.014c0-.485.228-.926.61-1.2zm11.24 11.24l2.927 2.927-11.86 6.765 8.933-9.692zm3.822-2.18l2.587 1.475c.988.564.988 1.738 0 2.302l-2.587 1.475-3.257-3.126 3.257-2.126zm-3.822-.814L5.917.368 17.777 7.133 14.85 10.06z"/>
+                    </svg>
+                    <span class="cta-play-texto">
+                        <span class="cta-play-eyebrow">Google Play</span>
+                        <span class="cta-play-label">Get it on Google Play</span>
+                    </span>
+                </a>
+            </div>
+        </section>
+
+        <figure class="banner-wrap">
+            <img src="assets/feature_graphic.png" alt="Crosslore — Cartas y tablero táctico 3×3" class="banner-img" width="1024" height="500">
+        </figure>
 
         <section class="pilares" data-lang-block="es" aria-label="Características principales">
             <div class="pilar">
                 <span class="pilar-titulo">Tablero 3×3</span>
-                <span class="pilar-detalle">Duelos rápidos de 15 cartas con captura posicional.</span>
+                <span class="pilar-detalle">Duelos rápidos de 15 cartas con captura posicional y terrenos especiales.</span>
             </div>
             <div class="pilar">
                 <span class="pilar-titulo">Sin azar</span>
-                <span class="pilar-detalle">Combate determinista y diseño sin cajas de botín.</span>
+                <span class="pilar-detalle">Combate 100% determinista, 20 mazos temáticos y cero cajas de botín.</span>
             </div>
             <div class="pilar">
                 <span class="pilar-titulo">Sin publicidad</span>
-                <span class="pilar-detalle">Partidas offline sin anuncios ni rastreo comercial.</span>
+                <span class="pilar-detalle">Modo Carrera offline, Forja de Mazos y cero rastreo comercial.</span>
             </div>
         </section>
 
         <section class="pilares" data-lang-block="en" aria-label="Key features">
             <div class="pilar">
                 <span class="pilar-titulo">3×3 Board</span>
-                <span class="pilar-detalle">Fast 15-card duels driven by positional capture.</span>
+                <span class="pilar-detalle">Fast 15-card duels driven by positional capture and special terrains.</span>
             </div>
             <div class="pilar">
                 <span class="pilar-titulo">Zero randomness</span>
-                <span class="pilar-detalle">Deterministic combat with no loot boxes or gacha.</span>
+                <span class="pilar-detalle">100% deterministic combat, 20 themed decks, and no loot boxes.</span>
             </div>
             <div class="pilar">
                 <span class="pilar-titulo">Ad-free</span>
-                <span class="pilar-detalle">Offline-ready matches with no ads or commercial tracking.</span>
+                <span class="pilar-detalle">Offline Career Mode, Deck Forge, and zero commercial tracking.</span>
+            </div>
+        </section>
+
+        <section class="galeria" aria-label="Capturas del juego / Game screenshots">
+            <h2 class="seccion-titulo" data-lang-block="es">Capturas del juego</h2>
+            <h2 class="seccion-titulo" data-lang-block="en">Game screenshots</h2>
+
+            <div class="capturas-grid" data-lang-block="es">
+                <button type="button" class="captura-btn" data-full="assets/es/02_partida_tablero.png" data-caption="Duelo táctico en tablero 3×3">
+                    <img src="assets/es/02_partida_tablero.png" alt="Partida en el tablero 3×3 de Crosslore" class="captura-img" loading="lazy" width="1080" height="1920">
+                    <span class="captura-pie">Duelo táctico 3×3</span>
+                </button>
+                <button type="button" class="captura-btn" data-full="assets/es/03_forja_mazos.png" data-caption="La Forja de Mazos">
+                    <img src="assets/es/03_forja_mazos.png" alt="La Forja de Mazos en Crosslore" class="captura-img" loading="lazy" width="1080" height="1920">
+                    <span class="captura-pie">La Forja de Mazos</span>
+                </button>
+                <button type="button" class="captura-btn" data-full="assets/es/04_modo_carrera.png" data-caption="Modo Carrera por temporadas">
+                    <img src="assets/es/04_modo_carrera.png" alt="Modo Carrera en Crosslore" class="captura-img" loading="lazy" width="1080" height="1920">
+                    <span class="captura-pie">Modo Carrera</span>
+                </button>
+                <button type="button" class="captura-btn" data-full="assets/es/05_tienda_mazos.png" data-caption="20 mazos temáticos y aspectos">
+                    <img src="assets/es/05_tienda_mazos.png" alt="Catálogo de mazos y aspectos en Crosslore" class="captura-img" loading="lazy" width="1080" height="1920">
+                    <span class="captura-pie">Mazos y Aspectos</span>
+                </button>
+            </div>
+
+            <div class="capturas-grid" data-lang-block="en">
+                <button type="button" class="captura-btn" data-full="assets/en/02_partida_tablero.png" data-caption="Tactical 3×3 board duel">
+                    <img src="assets/en/02_partida_tablero.png" alt="Crosslore 3×3 board match" class="captura-img" loading="lazy" width="1080" height="1920">
+                    <span class="captura-pie">3×3 Tactical Duel</span>
+                </button>
+                <button type="button" class="captura-btn" data-full="assets/en/03_forja_mazos.png" data-caption="The Deck Forge">
+                    <img src="assets/en/03_forja_mazos.png" alt="Crosslore Deck Forge" class="captura-img" loading="lazy" width="1080" height="1920">
+                    <span class="captura-pie">The Deck Forge</span>
+                </button>
+                <button type="button" class="captura-btn" data-full="assets/en/04_modo_carrera.png" data-caption="Seasonal Career Mode">
+                    <img src="assets/en/04_modo_carrera.png" alt="Crosslore Career Mode" class="captura-img" loading="lazy" width="1080" height="1920">
+                    <span class="captura-pie">Career Mode</span>
+                </button>
+                <button type="button" class="captura-btn" data-full="assets/en/05_tienda_mazos.png" data-caption="20 themed decks and skins">
+                    <img src="assets/en/05_tienda_mazos.png" alt="Crosslore deck catalog and skins" class="captura-img" loading="lazy" width="1080" height="1920">
+                    <span class="captura-pie">Decks &amp; Skins</span>
+                </button>
             </div>
         </section>
     </main>
+
+    <dialog id="lightbox" class="lightbox" aria-label="Vista ampliada">
+        <div class="lightbox-inner">
+            <img id="lightbox-img" src="" alt="" class="lightbox-img">
+            <div class="lightbox-bar">
+                <span id="lightbox-caption" class="lightbox-caption"></span>
+                <button type="button" id="lightbox-close" class="lightbox-close">Cerrar</button>
+            </div>
+        </div>
+    </dialog>
 
     <footer class="pie">
         <img src="logo-muesca.svg" alt="Muesca Works" class="logo-muesca">
         <div class="pie-enlaces">
             <span>&copy; 2026 Muesca Works</span>
+            <a href="https://play.google.com/store/apps/details?id=io.github.muesca.crosslore" target="_blank" rel="noopener noreferrer">Google Play</a>
             <a id="privacy-link-es" href="privacidad.html?lang=es" data-lang-block="es">Política de Privacidad</a>
             <a id="privacy-link-en" href="privacidad.html?lang=en" data-lang-block="en">Privacy Policy</a>
             <a id="terms-link-es" href="terminos.html?lang=es" data-lang-block="es">Términos del Servicio</a>
@@ -322,9 +678,17 @@
         (function () {
             var root = document.documentElement;
             var buttons = document.querySelectorAll("[data-set-lang]");
+            var lightbox = document.getElementById("lightbox");
+            var lightboxImg = document.getElementById("lightbox-img");
+            var lightboxCaption = document.getElementById("lightbox-caption");
+            var lightboxClose = document.getElementById("lightbox-close");
             var titles = {
-                es: "Crosslore — Próximamente | Muesca Works",
-                en: "Crosslore — Coming Soon | Muesca Works"
+                es: "Crosslore — Disponible en Google Play | Muesca Works",
+                en: "Crosslore — Available on Google Play | Muesca Works"
+            };
+            var closeLabels = {
+                es: "Cerrar",
+                en: "Close"
             };
 
             function detectInitialLang() {
@@ -341,6 +705,7 @@
                 root.setAttribute("data-lang", lang);
                 root.setAttribute("lang", lang);
                 document.title = titles[lang];
+                lightboxClose.textContent = closeLabels[lang];
                 buttons.forEach(function (btn) {
                     var active = btn.getAttribute("data-set-lang") === lang;
                     btn.setAttribute("aria-pressed", active ? "true" : "false");
@@ -351,6 +716,31 @@
                 btn.addEventListener("click", function () {
                     setLang(btn.getAttribute("data-set-lang"));
                 });
+            });
+
+            document.querySelectorAll(".captura-btn").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    var src = btn.getAttribute("data-full");
+                    var caption = btn.getAttribute("data-caption") || "";
+                    lightboxImg.src = src;
+                    lightboxImg.alt = caption;
+                    lightboxCaption.textContent = caption;
+                    if (typeof lightbox.showModal === "function") {
+                        lightbox.showModal();
+                    } else {
+                        window.open(src, "_blank", "noopener,noreferrer");
+                    }
+                });
+            });
+
+            lightboxClose.addEventListener("click", function () {
+                lightbox.close();
+            });
+
+            lightbox.addEventListener("click", function (event) {
+                if (event.target === lightbox) {
+                    lightbox.close();
+                }
             });
 
             setLang(detectInitialLang());
