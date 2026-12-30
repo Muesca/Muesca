@@ -1,0 +1,79 @@
+{
+	"schema_version": 1,
+	"entradas": [
+		{
+			"id": "ejemplo-noticia-2027-01",
+			"tipo": "noticia",
+			"fecha": "2027-01-15",
+			"destacada": false,
+			"version_min": "",
+			"titulo_es": "Nuevos fondos y curiosidades en la web",
+			"titulo_en": "New backgrounds and lore notes on the website",
+			"cuerpo_es": "Hemos publicado notas sobre los personajes de Crosslore y enlaces directos a los recursos del juego en la página de Muesca Works.",
+			"cuerpo_en": "We published notes about Crosslore's characters and direct links to game resources on the Muesca Works website.",
+			"url": "https://muesca.github.io/Muesca/"
+		},
+		{
+			"id": "ejemplo-aviso-2027-01",
+			"tipo": "aviso",
+			"fecha": "2027-01-20",
+			"destacada": true,
+			"version_min": "",
+			"titulo_es": "Aviso de mantenimiento de la nube",
+			"titulo_en": "Cloud sync maintenance notice",
+			"cuerpo_es": "El guardado en la nube puede tardar unos minutos más de lo habitual durante el mantenimiento. Tu progreso local sigue disponible con normalidad.",
+			"cuerpo_en": "Cloud sync may take a few extra minutes during maintenance. Your local progress remains available as usual.",
+			"url": ""
+		},
+		{
+			"id": "v1.2.0",
+			"tipo": "actualizacion",
+			"fecha": "2026-12-30",
+			"destacada": true,
+			"version_min": "",
+			"titulo_es": "Novedades de la versión 1.2",
+			"titulo_en": "What's new in version 1.2",
+			"cuerpo_es": "Ahora puedes repasar cada ronda turno a turno con el botón de repetición al terminar. También hemos reorganizado Ajustes en cuatro pestañas, renovado el icono de la aplicación y añadido este apartado de noticias para avisar de cambios sin esperar a otra actualización.",
+			"cuerpo_en": "You can now review each round turn by turn with the replay button at the end of a round. We also reorganized Settings into four tabs, updated the app icon, and added this news section so we can share updates without waiting for a new store release.",
+			"url": ""
+		},
+		{
+			"id": "v1.1.0",
+			"tipo": "actualizacion",
+			"fecha": "2026-12-28",
+			"destacada": false,
+			"version_min": "",
+			"titulo_es": "Versión 1.1: ¡Estamos en Google Play!",
+			"titulo_en": "Version 1.1: We are on Google Play!",
+			"cuerpo_es": "Novedades tras la beta: swipe lateral entre pestañas inferiores, cartas más grandes y nítidas al ampliarlas, recompensas de Carrera ajustadas y mejoras de legibilidad.",
+			"cuerpo_en": "Updates since the beta: horizontal swipe between bottom tabs, larger and sharper zoomed cards, adjusted Career rewards, and readability improvements.",
+			"url": ""
+		}
+	],
+	"_ejemplos_comentados": [
+		{
+			"id": "ejemplo-noticia-2027-01",
+			"tipo": "noticia",
+			"fecha": "2027-01-15",
+			"destacada": false,
+			"version_min": "",
+			"titulo_es": "Nuevos fondos y curiosidades en la web",
+			"titulo_en": "New backgrounds and lore notes on the website",
+			"cuerpo_es": "Hemos publicado notas sobre los personajes de Crosslore y enlaces directos a los recursos del juego en la página de Muesca Works.",
+			"cuerpo_en": "We published notes about Crosslore's characters and direct links to game resources on the Muesca Works website.",
+			"url": "https://muesca.github.io/Muesca/"
+		},
+		{
+			"id": "ejemplo-aviso-2027-01",
+			"tipo": "aviso",
+			"fecha": "2027-01-20",
+			"destacada": true,
+			"version_min": "",
+			"titulo_es": "Aviso de mantenimiento de la nube",
+			"titulo_en": "Cloud sync maintenance notice",
+			"cuerpo_es": "El guardado en la nube puede tardar unos minutos más de lo habitual durante el mantenimiento. Tu progreso local sigue disponible con normalidad.",
+			"cuerpo_en": "Cloud sync may take a few extra minutes during maintenance. Your local progress remains available as usual.",
+			"url": ""
+		}
+	]
+}
